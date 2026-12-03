@@ -136,7 +136,7 @@ def parse_listing(html: str) -> dict[str, dict]:
         if (d := after_label(lines, "Days?")):
             ev["days"] = d
         if (t := after_label(lines, "Time")):
-            tm = re.match(r"(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})", t)
+            tm = re.search(r"(\d{1,2}:\d{2})\D+?(\d{1,2}:\d{2})", t)
             ev["start"], ev["end"] = (tm.group(1), tm.group(2)) if tm else (t, None)
         if (g := after_label(lines, "GM")):
             ev["gm"] = g
@@ -183,38 +183,73 @@ def parse_detail(html: str) -> dict:
     lines = text_lines(main)
     blob = " | ".join(lines)
     d: dict = {}
-    if (m := re.search(r"(\d+)\s+remaining\s*\(\s*of\s*(\d+)\s*\)", blob, re.I)):
-        d["places_left"], d["places_total"] = int(m.group(1)), int(m.group(2))
-    elif (m := re.search(r"(\d+)\s*(?:places?|tickets?|seats?)\s*(?:left|remaining|available)", blob, re.I)):
-        d["places_left"] = int(m.group(1))
-    if re.search(r"sold\s*out|fully\s*booked|no places (left|remaining)", blob, re.I):
-        d["sold_out"] = True
-    if d.get("places_left") == 0:
-        d["sold_out"] = True
-    if (loc := re.search(r"[A-Za-z]+day\s*\(([^)]*(?:Hilton|NEC|Hall|room|Room)[^)]*)\)", blob)):
-        d["location"] = loc.group(1).strip(" -")
-    elif (loc := after_label(lines, "(?:Location|Room|Venue)")):
-        d["location"] = loc
+
+    # Each run of a session is a block like:
+    #   Friday (Hilton - York room) / 14:00 - 18:00 / 6 / remaining (of 6)
+    day_re = re.compile(r"^((?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day)\s*\((.+)\)$", re.I)
+    starts = [i for i, l in enumerate(lines) if day_re.match(l)]
+    slots = []
+    for n, i in enumerate(starts):
+        stop = starts[n + 1] if n + 1 < len(starts) else min(len(lines), i + 8)
+        m = day_re.match(lines[i])
+        window = " ".join(lines[i + 1:stop][:6])
+        slot = {"day": m.group(1).title(), "location": m.group(2).strip(" -")}
+        if (tm := re.search(r"(\d{1,2}:\d{2})\D+?(\d{1,2}:\d{2})", window)):
+            slot["start"], slot["end"] = tm.group(1), tm.group(2)
+        if (pl := re.search(r"(\d+)\s*remaining\s*\(\s*of\s*(\d+)\s*\)", window, re.I)):
+            slot["left"], slot["total"] = int(pl.group(1)), int(pl.group(2))
+        if re.search(r"sold\s*out|fully\s*booked", window, re.I):
+            slot["left"] = 0
+        slots.append(slot)
+    if slots:
+        d["slots"] = slots
+        known_left = [s_["left"] for s_ in slots if "left" in s_]
+        if known_left:
+            d["places_left"] = sum(known_left)
+            d["places_total"] = sum(s_.get("total", 0) for s_ in slots)
+            d["sold_out"] = all(x == 0 for x in known_left)
+        d["location"] = slots[0]["location"]
+    else:
+        if (m := re.search(r"(\d+)[\s|]*remaining\s*\(\s*of\s*(\d+)\s*\)", blob, re.I)):
+            d["places_left"], d["places_total"] = int(m.group(1)), int(m.group(2))
+            d["sold_out"] = d["places_left"] == 0
+        if re.search(r"sold\s*out|fully\s*booked", blob, re.I):
+            d["sold_out"] = True
     if (sys_ := after_label(lines, "System")):
         d["system"] = sys_
 
-    # Booking status. The "will go on sale" notice is the canary: when it
-    # vanishes or changes, something has happened.
+    # Booking status. The "tickets will go on sale" notice is the canary: when
+    # it vanishes from the event pages, something has happened. (Every page has
+    # a basket form for "Add to My Schedule", so forms alone prove nothing.)
     notice = re.search(r"[^|]*tickets?\s+will\s+go\s+on\s+sale[^|]*", blob, re.I)
     buttons = " ".join(
         el.get_text(" ", strip=True) or el.get("value", "")
-        for el in main.find_all(["button", "input"])
+        for el in main.find_all(["button", "input"]) if el.get("type") not in ("hidden", "radio")
     )
-    forms = " ".join(f.get("action", "") for f in main.find_all("form"))
-    if notice:
+    buttons = re.sub(r"add to my schedule", "", buttons, flags=re.I)
+    # Each run is a radio button; they're all disabled until booking opens.
+    radios = main.find_all("input", attrs={"name": "item_id"})
+    live = [r for r in radios if not r.has_attr("disabled")]
+    d["radios"], d["radios_live"] = len(radios), len(live)
+    if notice and not live:
         d["booking"] = "not_open"
         d["booking_msg"] = notice.group(0).strip()
-    elif re.search(r"add to (basket|cart)|book (now|place|this)|buy (event )?ticket", buttons, re.I) \
-            or re.search(r"basket|cart", forms, re.I):
+    elif live:
+        d["booking"] = "open"
+    elif radios and not notice:
+        d["booking"] = "changed"   # notice gone but buttons still locked
+    elif notice:
+        d["booking"] = "not_open"
+        d["booking_msg"] = notice.group(0).strip()
+    elif re.search(r"add to (basket|cart)|book|buy", buttons, re.I):
         d["booking"] = "open"
     else:
         d["booking"] = "unknown"
     return d
+
+
+def slot_key(sl: dict) -> str:
+    return f"{sl.get('day', '')}|{sl.get('start', '')}"
 
 
 # ---------------------------------------------------------------------- ntfy
@@ -335,11 +370,13 @@ def main() -> int:
                   key=lambda i: known[i].get("detail_checked", ""))
     # Watched sessions always get checked once booking is open.
     priority = [i for i in rest if open_now and watched(known[i], words)]
-    to_check = list(dict.fromkeys(new_ids + vanished + priority + rest[:batch]))
+    missing = [i for i in rest if "slots" not in known[i]]
+    to_check = list(dict.fromkeys(new_ids + vanished + missing + priority + rest[:batch]))
     print(f"Reading {len(to_check)} event pages…")
 
     booking_seen: list[tuple[str, str]] = []
     places_drops: list[dict] = []
+    slot_drops: list[tuple[dict, dict]] = []
     sold_out_now: list[dict] = []
     gone: list[dict] = []
 
@@ -359,12 +396,18 @@ def main() -> int:
         rec["detail_checked"] = now
         before_left = rec.get("places_left")
         was_sold = rec.get("sold_out", False)
-        for k in ("places_left", "places_total", "location"):
+        old_slots = {slot_key(x): x for x in rec.get("slots", [])}
+        for k in ("places_left", "places_total", "location", "slots"):
             if k in d:
                 rec[k] = d[k]
+        for sl in d.get("slots", []):
+            prev = old_slots.get(slot_key(sl))
+            if prev and prev.get("left") is not None and sl.get("left") is not None \
+                    and sl["left"] < prev["left"]:
+                slot_drops.append((rec, sl))
         if d.get("system") and not rec.get("system"):
             rec["system"] = d["system"]
-        rec["sold_out"] = bool(d.get("sold_out"))
+        rec["sold_out"] = bool(d.get("sold_out", rec.get("sold_out")))
         booking_seen.append((d["booking"], d.get("booking_msg", "")))
 
         if eid in vanished:
@@ -381,16 +424,23 @@ def main() -> int:
     # ---------------------------------------------------------- booking status
     if booking_seen:
         statuses = [s for s, _ in booking_seen]
-        new_status = ("open" if "open" in statuses else
-                      "not_open" if statuses.count("not_open") >= max(1, len(statuses) // 2) else
+        half = max(1, (len(statuses) + 1) // 2)
+        new_status = ("not_open" if statuses.count("not_open") >= half else
+                      "open" if statuses.count("open") >= 1 else
+                      "changed" if statuses.count("changed") >= 1 else
                       "unknown")
         msg = next((m for s, m in booking_seen if m), "") if new_status == "not_open" else ""
         old_status, old_msg = booking.get("status"), booking.get("message", "")
-        if not first_run and old_status == "not_open" and new_status != "not_open":
-            alert("🚨 UKGE RPG booking may be OPEN",
+        if not first_run and old_status == "not_open" and new_status == "open":
+            alert("🚨 UKGE RPG booking is OPEN",
+                  "Session booking buttons on the UKGE site have just unlocked. Get in there now!",
+                  5, ["rotating_light", "game_die"], BASE + "/events/?category=2")
+            log(state, "booking", "Booking buttons unlocked: booking is open")
+        elif not first_run and old_status == "not_open" and new_status != "not_open":
+            alert("🚨 UKGE RPG booking may be about to open",
                   "The 'tickets will go on sale' notice has gone from the event pages. "
-                  "Get in there now!", 5, ["rotating_light", "game_die"], BASE + "/events/?category=2")
-            log(state, "booking", "Booking notice disappeared: booking may be open")
+                  "Check the site now.", 5, ["rotating_light", "game_die"], BASE + "/events/?category=2")
+            log(state, "booking", "Booking notice disappeared")
         elif not first_run and new_status == "not_open" and msg and old_msg and msg != old_msg:
             alert("UKGE booking notice changed", msg, 4, ["calendar"])
             log(state, "booking", f"Notice changed: {msg}")
@@ -424,10 +474,12 @@ def main() -> int:
         if sold_out_now:
             log(state, "sold_out", "Sold out: " + "; ".join(e["title"] for e in sold_out_now[:10]))
 
-        low = [e for e in places_drops if watched(e, words) and e.get("places_left", 99) <= LOW_PLACES]
+        low = [(e, sl) for e, sl in slot_drops if watched(e, words) and sl["left"] <= LOW_PLACES]
         if low:
             alert("⏳ Watchlist sessions nearly full",
-                  "\n".join(f"{line(e)}: {e['places_left']} left" for e in low), 4, ["hourglass"])
+                  "\n".join(f"{sl['day'][:3]} {sl.get('start', '')} {e['title']}: "
+                            + ("SOLD OUT" if sl["left"] == 0 else f"{sl['left']} left") for e, sl in low),
+                  4, ["hourglass"])
 
         if gone:
             alert("Sessions removed from UKGE", summarise(gone), 2, ["wastebasket"])
