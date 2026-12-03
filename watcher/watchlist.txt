@@ -1,0 +1,10 @@
+# Initiative watchlist
+# One word or phrase per line. Any session whose title, system or GM contains
+# one of these gets a louder alert when it appears, and a "nearly full"
+# warning once booking opens. Not case-sensitive. Lines starting # are ignored.
+#
+# Edit this file on GitHub (pencil icon) whenever you like.
+
+cthulhu
+coriolis
+pirate borg
