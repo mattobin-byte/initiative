@@ -7,15 +7,28 @@
    "title": "Survivors of Athas",
    "price": 7.0,
    "days": "Friday",
-   "start": "Friday 20:00 - Saturday 00:00",
+   "start": "20:00",
    "gm": "Remi Fayomi",
    "age": "18+",
    "system": "Dungeons and Dragons 5th Edition",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "end": "00:00",
+   "places_left": 5,
+   "places_total": 5,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - York room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 5,
+     "total": 5
+    }
+   ]
   },
   "4227": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -28,8 +41,8 @@
    "gm": "Millie Lavelle",
    "system": "VARIOUS",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Wellington room",
    "sold_out": true
   },
@@ -40,15 +53,28 @@
    "title": "Final Odyssey of The Celestial (DnD 5e 2024)",
    "price": 7.0,
    "days": "Friday",
-   "start": "Friday 20:00 - Saturday 00:00",
+   "start": "20:00",
    "gm": "Jacob Williams",
    "age": "15+",
    "system": "Dungeons and Dragons 5th Edition",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "end": "00:00",
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - York room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4191": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -57,15 +83,28 @@
    "title": "Branches of Bone - Cthulhu Dark Ages",
    "price": 7.0,
    "days": "Friday",
-   "start": "Friday 20:00 - Saturday 00:00",
+   "start": "20:00",
    "gm": "Richard Keir",
    "age": "18+",
    "system": "Call of Cthulu",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "end": "00:00",
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - Lancaster room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4176": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -78,11 +117,23 @@
    "end": "13:00",
    "gm": "Gary Loveridge",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
    "system": "Doctor Who: The Roleplaying Game 2e",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Saturday",
+     "location": "Hilton - Lancaster room",
+     "start": "09:00",
+     "end": "13:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4164": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -91,14 +142,27 @@
    "title": "Alice in the Underdark (D&D 2024)",
    "price": 7.0,
    "days": "Friday",
-   "start": "Friday 20:00 - Saturday 00:00",
+   "start": "20:00",
    "gm": "Victoria Cluderay",
    "system": "Dungeons and Dragons 5th Edition",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "end": "00:00",
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - York room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4175": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -112,10 +176,22 @@
    "gm": "Gary Loveridge",
    "system": "Outgunned Adventure",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - Lancaster room",
+     "start": "09:00",
+     "end": "13:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4180": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -129,10 +205,22 @@
    "gm": "Andrew Moreton",
    "system": "Runequest",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - Lancaster room",
+     "start": "09:00",
+     "end": "13:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4122": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -147,10 +235,22 @@
    "age": "18+",
    "system": "Dungeons and Dragons 5th Edition",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 5,
+   "places_total": 5,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - York room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 5,
+     "total": 5
+    }
+   ]
   },
   "4172": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -165,10 +265,22 @@
    "age": "15+",
    "system": "Dungeons and Dragons 5th Edition",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - York room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4140": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -181,10 +293,30 @@
    "gm": "Sarah Ellwood",
    "system": "Everyday Heros",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 12,
+   "places_total": 12,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - Lancaster room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 6,
+     "total": 6
+    },
+    {
+     "day": "Friday",
+     "location": "Hilton - Lancaster room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4143": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -193,15 +325,28 @@
    "title": "Coriolis, Birr and Misfortune",
    "price": 7.0,
    "days": "Friday",
-   "start": "Friday 20:00 - Saturday 00:00",
+   "start": "20:00",
    "gm": "Dan Marriott",
    "age": "15+",
    "system": "Coriolis the third horizon",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "end": "00:00",
+   "places_left": 5,
+   "places_total": 5,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - Lancaster room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 5,
+     "total": 5
+    }
+   ]
   },
   "4219": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -216,10 +361,22 @@
    "age": "12+",
    "system": "Matrons of Mystery",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 5,
+   "places_total": 5,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - York room",
+     "start": "09:00",
+     "end": "13:00",
+     "left": 5,
+     "total": 5
+    }
+   ]
   },
   "4142": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -233,11 +390,23 @@
    "gm": "Dan Marriott",
    "age": "15+",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
    "system": "Coriolis:- The third horizon",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 5,
+   "places_total": 5,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - Lancaster room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 5,
+     "total": 5
+    }
+   ]
   },
   "4210": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -251,10 +420,22 @@
    "gm": "Aaron Billingham",
    "system": "The Broken Empires",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - York room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4128": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -269,10 +450,22 @@
    "age": "18+",
    "system": "Call of Cthulu",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - York room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4212": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -281,14 +474,27 @@
    "title": "Five Go Mad On Rannoch Moor",
    "price": 7.0,
    "days": "Friday",
-   "start": "Friday 20:00 - Saturday 00:00",
+   "start": "20:00",
    "gm": "Martin Pickett",
    "system": "Call of Cthulu",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "end": "00:00",
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - Lancaster room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4190": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -303,10 +509,22 @@
    "age": "15+",
    "system": "Pirate Borg",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - Lancaster room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4138": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -315,15 +533,28 @@
    "title": "Long Live the Dying King",
    "price": 7.0,
    "days": "Friday",
-   "start": "Friday 20:00 - Saturday 00:00",
+   "start": "20:00",
    "gm": "Guy MacDonnell",
    "age": "12+",
    "system": "Method in Their Magic",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "end": "00:00",
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - Lancaster room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4181": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -332,15 +563,28 @@
    "title": "Thin Red Line",
    "price": 7.0,
    "days": "Friday",
-   "start": "Friday 20:00 - Saturday 00:00",
+   "start": "20:00",
    "gm": "Andrew Moreton",
    "age": "15+",
    "system": "Runequest",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "end": "00:00",
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - Lancaster room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4139": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -354,10 +598,22 @@
    "gm": "Guy MacDonnell",
    "system": "Method in Their Magic",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - Lancaster room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4183": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -371,10 +627,22 @@
    "gm": "Andrew Moreton",
    "system": "Runequest",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Sunday",
+     "location": "Hilton - Lancaster room",
+     "start": "10:00",
+     "end": "14:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4165": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -388,10 +656,22 @@
    "gm": "Victoria Cluderay",
    "system": "Dungeons and Dragons 5th Edition",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Saturday",
+     "location": "Hilton - York room",
+     "start": "09:00",
+     "end": "13:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4158": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -404,10 +684,38 @@
    "gm": "Craig McClung",
    "system": "Rivers of London",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 18,
+   "places_total": 18,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - York room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 6,
+     "total": 6
+    },
+    {
+     "day": "Friday",
+     "location": "Hilton - York room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 6,
+     "total": 6
+    },
+    {
+     "day": "Saturday",
+     "location": "Hilton - York room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4213": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -421,10 +729,22 @@
    "gm": "Martin Pickett",
    "system": "The Great Martian Tripod Race",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Saturday",
+     "location": "Hilton - Lancaster room",
+     "start": "09:00",
+     "end": "13:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4178": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -438,10 +758,22 @@
    "gm": "Gary Loveridge",
    "system": "Alien 1e",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Sunday",
+     "location": "Hilton - Lancaster room",
+     "start": "10:00",
+     "end": "14:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4189": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -454,10 +786,30 @@
    "gm": "Richard Keir",
    "system": "Dungeons and Dragons 5th Edition",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 12,
+   "places_total": 12,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - Lancaster room",
+     "start": "09:00",
+     "end": "13:00",
+     "left": 6,
+     "total": 6
+    },
+    {
+     "day": "Saturday",
+     "location": "Hilton - Lancaster room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4214": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -471,10 +823,22 @@
    "gm": "Martin Pickett",
    "system": "Manifold",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Saturday",
+     "location": "Hilton - Lancaster room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4125": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -488,10 +852,22 @@
    "gm": "Remi Fayomi",
    "system": "2d20",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Saturday",
+     "location": "Hilton - York room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4144": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -506,10 +882,22 @@
    "age": "15+",
    "system": "13th Age 2nd ed",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Saturday",
+     "location": "Hilton - Lancaster room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4192": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -524,10 +912,22 @@
    "age": "15+",
    "system": "Daggerheart",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Saturday",
+     "location": "Hilton - Lancaster room",
+     "start": "09:00",
+     "end": "13:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4127": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -536,15 +936,28 @@
    "title": "Jihad Against The Known Universe",
    "price": 7.0,
    "days": "Saturday",
-   "start": "Saturday 20:00 - Sunday 00:00",
+   "start": "20:00",
    "gm": "Remi Fayomi",
    "age": "15+",
    "system": "2d20",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "end": "00:00",
+   "places_left": 5,
+   "places_total": 5,
+   "slots": [
+    {
+     "day": "Saturday",
+     "location": "Hilton - York room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 5,
+     "total": 5
+    }
+   ]
   },
   "4211": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -557,10 +970,30 @@
    "gm": "Martin Pickett",
    "system": "Traveller",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 12,
+   "places_total": 12,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - Lancaster room",
+     "start": "09:00",
+     "end": "13:00",
+     "left": 6,
+     "total": 6
+    },
+    {
+     "day": "Sunday",
+     "location": "Hilton - Lancaster room",
+     "start": "10:00",
+     "end": "14:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4163": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -574,11 +1007,23 @@
    "gm": "Jacob Williams",
    "age": "15+",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
    "system": "Masks: A New Generation",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 4,
+   "places_total": 4,
+   "slots": [
+    {
+     "day": "Saturday",
+     "location": "Hilton - York room",
+     "start": "09:00",
+     "end": "13:00",
+     "left": 4,
+     "total": 4
+    }
+   ]
   },
   "4221": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -593,10 +1038,22 @@
    "age": "12+",
    "system": "The Comics Code",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 5,
+   "places_total": 5,
+   "slots": [
+    {
+     "day": "Saturday",
+     "location": "Hilton - Lancaster room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 5,
+     "total": 5
+    }
+   ]
   },
   "4129": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -610,10 +1067,38 @@
    "age": "15+",
    "system": "The One Ring",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 18,
+   "places_total": 18,
+   "slots": [
+    {
+     "day": "Saturday",
+     "location": "Hilton - York room",
+     "start": "09:00",
+     "end": "13:00",
+     "left": 6,
+     "total": 6
+    },
+    {
+     "day": "Saturday",
+     "location": "Hilton - York room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 6,
+     "total": 6
+    },
+    {
+     "day": "Saturday",
+     "location": "Hilton - York room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4145": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -622,15 +1107,28 @@
    "title": "13th Age:- the Haunted Lighthouse",
    "price": 7.0,
    "days": "Saturday",
-   "start": "Saturday 20:00 - Sunday 00:00",
+   "start": "20:00",
    "gm": "Dan Marriott",
    "age": "15+",
    "system": "13th age 2nd ed",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "end": "00:00",
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Saturday",
+     "location": "Hilton - Lancaster room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4173": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -645,10 +1143,22 @@
    "age": "15+",
    "system": "Dungeons and Dragons 5th Edition",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Saturday",
+     "location": "Hilton - York room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4182": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -657,14 +1167,27 @@
    "title": "Holding out for a Hero",
    "price": 7.0,
    "days": "Saturday",
-   "start": "Saturday 20:00 - Sunday 00:00",
+   "start": "20:00",
    "gm": "Andrew Moreton",
    "system": "13th Age (Glorantha)",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "end": "00:00",
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Saturday",
+     "location": "Hilton - Lancaster room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4124": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -679,10 +1202,22 @@
    "age": "12+",
    "system": "2d20",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Saturday",
+     "location": "Hilton - York room",
+     "start": "09:00",
+     "end": "13:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4116": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -696,10 +1231,38 @@
    "age": "18+",
    "system": "OSR",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 18,
+   "places_total": 18,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - Lancaster room",
+     "start": "09:00",
+     "end": "13:00",
+     "left": 6,
+     "total": 6
+    },
+    {
+     "day": "Saturday",
+     "location": "Hilton - Lancaster room",
+     "start": "09:00",
+     "end": "13:00",
+     "left": 6,
+     "total": 6
+    },
+    {
+     "day": "Sunday",
+     "location": "Hilton - Lancaster room",
+     "start": "10:00",
+     "end": "14:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4205": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -712,10 +1275,30 @@
    "gm": "Mike Pearson",
    "system": "Honey Heist",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 12,
+   "places_total": 12,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - York room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 6,
+     "total": 6
+    },
+    {
+     "day": "Saturday",
+     "location": "Hilton - York room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4118": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -729,10 +1312,38 @@
    "age": "12+",
    "system": "2d20",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 18,
+   "places_total": 18,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - York room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 6,
+     "total": 6
+    },
+    {
+     "day": "Friday",
+     "location": "Hilton - York room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 6,
+     "total": 6
+    },
+    {
+     "day": "Sunday",
+     "location": "Hilton - York room",
+     "start": "10:00",
+     "end": "14:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4151": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -745,11 +1356,31 @@
    "gm": "Ian Reichert",
    "age": "12+",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
    "system": "The Narrativium System [Discworld: Adventures in Ankh-Morpork]",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 12,
+   "places_total": 12,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - York room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 6,
+     "total": 6
+    },
+    {
+     "day": "Sunday",
+     "location": "Hilton - York room",
+     "start": "15:00",
+     "end": "19:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4204": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -762,10 +1393,38 @@
    "gm": "Mike Pearson",
    "system": "Honey Heist",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 18,
+   "places_total": 18,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - York room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 6,
+     "total": 6
+    },
+    {
+     "day": "Saturday",
+     "location": "Hilton - York room",
+     "start": "09:00",
+     "end": "13:00",
+     "left": 6,
+     "total": 6
+    },
+    {
+     "day": "Sunday",
+     "location": "Hilton - York room",
+     "start": "10:00",
+     "end": "14:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4174": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -780,10 +1439,22 @@
    "age": "15+",
    "system": "Dungeons and Dragons 5th Edition",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Sunday",
+     "location": "Hilton - York room",
+     "start": "10:00",
+     "end": "14:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4177": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -798,10 +1469,22 @@
    "age": "18+",
    "system": "Shadows of Esteren",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Sunday",
+     "location": "Hilton - Lancaster room",
+     "start": "15:00",
+     "end": "19:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4152": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -813,11 +1496,55 @@
    "start": "Various",
    "gm": "Neal Freeman",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
    "system": "Legend in the Mist",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 25,
+   "places_total": 25,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - York room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 5,
+     "total": 5
+    },
+    {
+     "day": "Friday",
+     "location": "Hilton - York room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 5,
+     "total": 5
+    },
+    {
+     "day": "Saturday",
+     "location": "Hilton - York room",
+     "start": "09:00",
+     "end": "13:00",
+     "left": 5,
+     "total": 5
+    },
+    {
+     "day": "Saturday",
+     "location": "Hilton - York room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 5,
+     "total": 5
+    },
+    {
+     "day": "Sunday",
+     "location": "Hilton - York room",
+     "start": "10:00",
+     "end": "14:00",
+     "left": 5,
+     "total": 5
+    }
+   ]
   },
   "4159": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -830,10 +1557,30 @@
    "gm": "Craig McClung",
    "system": "Rivers of London",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 12,
+   "places_total": 12,
+   "slots": [
+    {
+     "day": "Sunday",
+     "location": "Hilton - York room",
+     "start": "10:00",
+     "end": "14:00",
+     "left": 6,
+     "total": 6
+    },
+    {
+     "day": "Sunday",
+     "location": "Hilton - York room",
+     "start": "15:00",
+     "end": "19:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4146": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -848,10 +1595,22 @@
    "age": "15+",
    "system": "Wrath and Glory",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Sunday",
+     "location": "Hilton - Lancaster room",
+     "start": "10:00",
+     "end": "14:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4149": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -865,10 +1624,30 @@
    "age": "12+",
    "system": "Wanderhome - Jay Dragon",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 12,
+   "places_total": 12,
+   "slots": [
+    {
+     "day": "Friday",
+     "location": "Hilton - York room",
+     "start": "20:00",
+     "end": "00:00",
+     "left": 6,
+     "total": 6
+    },
+    {
+     "day": "Sunday",
+     "location": "Hilton - York room",
+     "start": "10:00",
+     "end": "14:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4126": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -883,10 +1662,22 @@
    "age": "12+",
    "system": "Edge of the Empire (Star Wars)",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - York room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 5,
+   "places_total": 5,
+   "slots": [
+    {
+     "day": "Sunday",
+     "location": "Hilton - York room",
+     "start": "10:00",
+     "end": "14:00",
+     "left": 5,
+     "total": 5
+    }
+   ]
   },
   "4141": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -900,10 +1691,38 @@
    "age": "12+",
    "system": "Everyday Heros",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 18,
+   "places_total": 18,
+   "slots": [
+    {
+     "day": "Saturday",
+     "location": "Hilton - Lancaster room",
+     "start": "09:00",
+     "end": "13:00",
+     "left": 6,
+     "total": 6
+    },
+    {
+     "day": "Saturday",
+     "location": "Hilton - Lancaster room",
+     "start": "14:00",
+     "end": "18:00",
+     "left": 6,
+     "total": 6
+    },
+    {
+     "day": "Sunday",
+     "location": "Hilton - Lancaster room",
+     "start": "10:00",
+     "end": "14:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   },
   "4184": {
    "first_seen": "2026-12-03T18:20:14+00:00",
@@ -917,17 +1736,29 @@
    "gm": "Andrew Moreton",
    "system": "Runequest",
    "status": "listed",
-   "last_seen": "2026-12-03T18:20:14+00:00",
-   "detail_checked": "2026-12-03T18:20:14+00:00",
+   "last_seen": "2026-12-03T19:09:14+00:00",
+   "detail_checked": "2026-12-03T19:09:14+00:00",
    "location": "Hilton - Lancaster room",
-   "sold_out": false
+   "sold_out": false,
+   "places_left": 6,
+   "places_total": 6,
+   "slots": [
+    {
+     "day": "Sunday",
+     "location": "Hilton - Lancaster room",
+     "start": "15:00",
+     "end": "19:00",
+     "left": 6,
+     "total": 6
+    }
+   ]
   }
  },
  "booking": {
-  "status": "open",
-  "changed": "2026-12-03T18:20:14+00:00",
-  "message": "",
-  "checked": "2026-12-03T18:20:14+00:00"
+  "status": "not_open",
+  "changed": "2026-12-03T19:09:14+00:00",
+  "message": "RPG event tickets will go on sale on Monday 1 February 2027.",
+  "checked": "2026-12-03T19:09:14+00:00"
  },
  "log": [
   {
@@ -937,7 +1768,7 @@
   }
  ],
  "last_change": "2026-12-03T18:20:14+00:00",
- "updated": "2026-12-03T18:20:14+00:00",
+ "updated": "2026-12-03T19:09:14+00:00",
  "count": 54,
  "watchlist": [
   "cthulhu",
