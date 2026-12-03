@@ -107,6 +107,17 @@
   .toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: var(--gold);
     color: var(--gold-ink); padding: 10px 16px; border-radius: 10px; font-weight: 600; opacity: 0; transition: .25s; pointer-events: none; }
   .toast.show { opacity: 1; }
+  .who { display: inline-flex; gap: 3px; margin-left: 2px; vertical-align: middle; }
+  .av { width: 20px; height: 20px; border-radius: 50%; display: inline-grid; place-items: center;
+    font-size: .68rem; font-weight: 800; color: #14121f; }
+  .friend { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .friend:last-child { border-bottom: 0; }
+  .friend .av { width: 30px; height: 30px; font-size: .9rem; }
+  .friend div { flex: 1; }
+  .friend button { background: none; border: 0; color: var(--muted); font-size: 1.1rem; }
+  .plan .card { grid-template-columns: 58px 1fr; }
+  .fit { font-size: .78rem; margin-top: 4px; }
+  .fit.ok { color: var(--green); } .fit.tight { color: var(--amber); } .fit.no { color: var(--red); }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -138,11 +149,39 @@
         <button class="chip" data-day="Sat" aria-pressed="false">Sat</button>
         <button class="chip" data-day="Sun" aria-pressed="false">Sun</button>
         <button class="chip" id="fPicks" aria-pressed="false">★ My picks</button>
+        <button class="chip" id="fParty" aria-pressed="false">👥 Party</button>
         <button class="chip" id="fNew" aria-pressed="false">New</button>
         <button class="chip" id="fAvail" aria-pressed="false">Has places</button>
       </div>
     </div>
     <div id="list"></div>
+  </section>
+
+  <!-- PARTY -->
+  <section id="view-party" hidden>
+    <div class="sheet">
+      <h3>Your party</h3>
+      <p class="meta">See what your friends have starred. Everyone shares a link to their picks, and
+      you add each other's. Nothing is stored online: picks travel only through your chat.</p>
+      <div class="row">
+        <input class="search" id="myName" placeholder="Your name (e.g. Mat)" maxlength="14" autocomplete="off">
+      </div>
+      <div class="row">
+        <button class="btn" id="shareLink">Share my picks link</button>
+      </div>
+    </div>
+    <div class="sheet">
+      <h3>Add a friend's picks</h3>
+      <p class="meta">Tap their link, or copy it from the chat (press and hold, then Copy) and paste it here.
+      Pasting works best on iPhone.</p>
+      <div class="row">
+        <input class="search" id="pasteLink" placeholder="Paste a friend's link" autocomplete="off" autocapitalize="off">
+        <button class="btn" id="addLink">Add</button>
+      </div>
+      <div id="friends"></div>
+    </div>
+    <h2 class="day">Party plan · sessions 2+ of you have starred</h2>
+    <div id="plan" class="plan"></div>
   </section>
 
   <!-- ACTIVITY -->
@@ -188,6 +227,7 @@
 
 <nav class="tabs">
   <button data-view="sessions" aria-current="page"><span>🎲</span>Sessions</button>
+  <button data-view="party"><span>👥</span>Party</button>
   <button data-view="activity"><span>📜</span>Activity</button>
   <button data-view="alerts"><span>🔔</span>Alerts</button>
 </nav>
@@ -209,7 +249,10 @@
   let data = null;
   let picks = new Set(store.get("picks", []));
   const prevSeen = store.get("seenAt", null);
-  const ui = { day: "", picks: false, fresh: false, avail: false, q: "" };
+  const ui = { day: "", picks: false, party: false, fresh: false, avail: false, q: "" };
+  let party = store.get("party", {});          // { name: { picks: [...], at: iso } }
+  let myName = store.get("myName", "");
+  const COLOURS = ["#f2b84b", "#8ab4ff", "#5fd39a", "#ef8ac0", "#c49bff", "#f29b4b", "#6fd6d6"];
 
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const dayKey = e => (e.days || "").slice(0, 3);
@@ -223,16 +266,97 @@
     return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
   };
   const isNew = e => prevSeen && e.first_seen > prevSeen;
+  const endMins = e => { const a = mins(e.start), b = mins(e.end); return b == null ? null : (a != null && b <= a ? b + 1440 : b); };
+  // One row per run: a session on Fri and Sun becomes two bookable rows.
+  function rowsOf(e) {
+    if (e.slots && e.slots.length) return e.slots.map(sl => ({ ...e,
+      key: `${e.id}|${sl.day}|${sl.start || ""}`, days: sl.day, start: sl.start, end: sl.end,
+      location: sl.location, places_left: sl.left, places_total: sl.total,
+      sold_out: sl.left === 0, runs: e.slots.length }));
+    return [{ ...e, key: e.id, runs: 1 }];
+  }
+  const allRows = () => Object.values(data.events).filter(e => e.status !== "gone").flatMap(rowsOf);
   const watched = e => (data.watchlist || []).some(w => [e.title, e.system, e.gm].join(" ").toLowerCase().includes(w));
   const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800); };
 
   function clashes(e) {
-    if (!picks.has(e.id)) return [];
-    const a1 = mins(e.start), a2 = mins(e.end);
+    if (!picks.has(e.key)) return [];
+    const a1 = mins(e.start), a2 = endMins(e);
     if (a1 == null || a2 == null) return [];
-    return Object.values(data.events).filter(o =>
-      o.id !== e.id && picks.has(o.id) && o.status !== "gone" && dayKey(o) === dayKey(e) &&
-      mins(o.start) != null && mins(o.end) != null && mins(o.start) < a2 && a1 < mins(o.end));
+    return allRows().filter(o =>
+      o.key !== e.key && picks.has(o.key) && dayKey(o) === dayKey(e) &&
+      mins(o.start) != null && endMins(o) != null && mins(o.start) < a2 && a1 < endMins(o));
+  }
+
+  // ---- Party: picks travel inside a link, e.g. …/initiative/#party=eyJuIjoi…
+  const enc = obj => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(obj))))
+    .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const dec = str => JSON.parse(new TextDecoder().decode(Uint8Array.from(
+    atob(str.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0))));
+  const colour = name => COLOURS[[...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % COLOURS.length];
+  const avatar = name => `<span class="av" style="background:${colour(name)}" title="${esc(name)}">${esc([...name][0].toUpperCase())}</span>`;
+  const meLabel = () => myName || "Me";
+  const saveParty = () => store.set("party", Object.fromEntries(
+    Object.entries(party).map(([n, f]) => [n, { picks: f.picks, at: f.at }])));
+
+  function shareUrl() {
+    const base = location.origin + location.pathname;
+    return `${base}#party=${enc({ n: myName, p: [...picks], t: new Date().toISOString() })}`;
+  }
+
+  function importParty(text) {
+    const m = /party=([A-Za-z0-9_-]+)/.exec(text || "");
+    if (!m) { toast("That doesn't look like a picks link"); return false; }
+    let d;
+    try { d = dec(m[1]); } catch { toast("That link seems damaged"); return false; }
+    const name = (d.n || "Friend").trim().slice(0, 14);
+    if (myName && name.toLowerCase() === myName.toLowerCase()) { toast("That's your own link 🙂"); return false; }
+    const prev = party[name];
+    if (prev && prev.at && d.t && prev.at > d.t) { toast(`You already have a newer list from ${name}`); return false; }
+    party[name] = { picks: Array.isArray(d.p) ? d.p : [], at: d.t || new Date().toISOString() };
+    saveParty();
+    toast(`${prev ? "Updated" : "Added"} ${name}'s picks (${party[name].picks.length})`);
+    return true;
+  }
+
+  // Picks saved before runs were split out (bare event ids) become every run of that event.
+  function migrate(list) {
+    const out = new Set();
+    for (const k of list) {
+      const e = data && data.events[k];
+      if (e && e.slots && e.slots.length) rowsOf(e).forEach(r => out.add(r.key));
+      else out.add(k);
+    }
+    return out;
+  }
+  const friendsFor = key => Object.entries(party).filter(([, f]) => f.pickSet && f.pickSet.has(key)).map(([n]) => n);
+  const peopleFor = key => [...(picks.has(key) ? [meLabel()] : []), ...friendsFor(key)];
+
+  function renderParty() {
+    $("#myName").value = myName;
+    const names = Object.keys(party).sort();
+    $("#friends").innerHTML = names.length ? names.map(n => `<div class="friend">${avatar(n)}
+      <div><b>${esc(n)}</b><br><span class="meta">${party[n].picks.length} picks · shared ${esc(ago(party[n].at))}</span></div>
+      <button data-remove="${esc(n)}" aria-label="Remove ${esc(n)}">✕</button></div>`).join("")
+      : `<p class="meta" style="margin-top:12px">No friends added yet.</p>`;
+
+    const rows = allRows().map(r => ({ r, who: peopleFor(r.key) })).filter(x => x.who.length >= 2)
+      .sort((a, b) => b.who.length - a.who.length || (DAY_ORDER[dayKey(a.r)] || 9) - (DAY_ORDER[dayKey(b.r)] || 9) ||
+        (mins(a.r.start) ?? 9999) - (mins(b.r.start) ?? 9999));
+    $("#plan").innerHTML = rows.length ? rows.map(({ r, who }) => {
+      let fit = "";
+      if (r.places_left != null) {
+        const cls = r.places_left === 0 ? "no" : r.places_left < who.length ? "tight" : "ok";
+        const txt = r.places_left === 0 ? "Sold out" : r.places_left < who.length
+          ? `Only ${r.places_left} places for ${who.length} of you` : `${r.places_left} places: room for all ${who.length}`;
+        fit = `<div class="fit ${cls}">${txt}</div>`;
+      }
+      return `<article class="card"><div class="time">${esc((r.days || "").slice(0, 3))}<small>${esc(r.start || "")}</small></div>
+        <div><div class="title">${esc(r.title)}</div>
+        <div class="meta">${esc(r.system || "")}</div>
+        <div class="tags"><span class="who">${who.map(avatar).join("")}</span><span class="tag">${who.map(esc).join(", ")}</span></div>
+        ${fit}<a class="more" href="${esc(r.url)}" target="_blank" rel="noopener">Open on UKGE ↗</a></div></article>`;
+    }).join("") : `<div class="empty">When two or more of you star the same session, it appears here.</div>`;
   }
 
   function banner() {
@@ -241,6 +365,12 @@
       $("#banner").innerHTML = `<div class="banner open"><div><b>RPG booking looks open!</b>
         <small>Spotted ${esc(ago(b.changed))}. Grab your picks now.</small></div>
         <a class="cta" href="${UKGE}" target="_blank" rel="noopener">Book ↗</a></div>`;
+      return;
+    }
+    if (b.status === "changed") {
+      $("#banner").innerHTML = `<div class="banner open"><div><b>Booking may be about to open</b>
+        <small>The "go on sale" notice has gone from the UKGE site. Keep watching.</small></div>
+        <a class="cta" href="${UKGE}" target="_blank" rel="noopener">Check ↗</a></div>`;
       return;
     }
     const days = Math.ceil((BOOKING_OPENS - Date.now()) / 86400000);
@@ -255,15 +385,17 @@
   }
 
   function render() {
-    const all = Object.values(data.events).filter(e => e.status !== "gone");
-    $("#sTotal").textContent = all.length;
-    $("#sNew").textContent = prevSeen ? all.filter(isNew).length : "–";
-    $("#sPicks").textContent = all.filter(e => picks.has(e.id)).length;
+    const events = Object.values(data.events).filter(e => e.status !== "gone");
+    const all = events.flatMap(rowsOf);
+    $("#sTotal").textContent = events.length;
+    $("#sNew").textContent = prevSeen ? events.filter(isNew).length : "–";
+    $("#sPicks").textContent = all.filter(e => picks.has(e.key)).length;
 
     const q = ui.q.trim().toLowerCase();
     let rows = all.filter(e =>
       (!ui.day || dayKey(e) === ui.day) &&
-      (!ui.picks || picks.has(e.id)) &&
+      (!ui.picks || picks.has(e.key)) &&
+      (!ui.party || friendsFor(e.key).length) &&
       (!ui.fresh || isNew(e)) &&
       (!ui.avail || !(e.sold_out || e.places_left === 0)) &&
       (!q || [e.title, e.system, e.gm, e.location].join(" ").toLowerCase().includes(q)));
@@ -272,17 +404,21 @@
       (mins(a.start) ?? 9999) - (mins(b.start) ?? 9999) || a.title.localeCompare(b.title));
 
     if (!rows.length) {
-      $("#list").innerHTML = `<div class="empty">${ui.picks ? "No picks yet. Tap ☆ on a session to add it." : "Nothing matches."}</div>`;
+      $("#list").innerHTML = `<div class="empty">${ui.picks ? "No picks yet. Tap ☆ on a session to add it."
+        : ui.party ? "No friends' picks yet. Add them in the Party tab." : "Nothing matches."}</div>`;
       return;
     }
     let html = "", lastDay = null;
     for (const e of rows) {
       const d = e.days || "Day TBC";
       if (d !== lastDay) { html += `<h2 class="day">${esc(d)}</h2>`; lastDay = d; }
-      const on = picks.has(e.id), sold = e.sold_out || e.places_left === 0;
+      const on = picks.has(e.key), sold = e.sold_out || e.places_left === 0;
       const cl = clashes(e);
+      const fr = friendsFor(e.key);
       const tags = [
+        fr.length && `<span class="who">${fr.map(avatar).join("")}</span>`,
         isNew(e) && `<span class="tag new">NEW</span>`,
+        e.runs > 1 && `<span class="tag">runs ${e.runs}×</span>`,
         watched(e) && `<span class="tag watch">watchlist</span>`,
         sold && `<span class="tag sold">sold out</span>`,
         e.age && `<span class="tag">${esc(e.age)}</span>`,
@@ -306,7 +442,7 @@
           <div class="tags">${tags}</div>
           <a class="more" href="${esc(e.url)}" target="_blank" rel="noopener">Open on UKGE ↗</a>
         </div>
-        <button class="star ${on ? "on" : ""}" data-id="${esc(e.id)}" aria-label="${on ? "Remove from" : "Add to"} my picks">${on ? "★" : "☆"}</button>
+        <button class="star ${on ? "on" : ""}" data-id="${esc(e.key)}" aria-label="${on ? "Remove from" : "Add to"} my picks">${on ? "★" : "☆"}</button>
         ${places}
       </article>`;
     }
@@ -329,8 +465,15 @@
       return;
     }
     data.events = data.events || {};
+    picks = migrate(picks); store.set("picks", [...picks]);
+    for (const f of Object.values(party)) f.pickSet = migrate(f.picks);
+    if (/party=/.test(location.hash)) {
+      importParty(location.hash);
+      for (const f of Object.values(party)) f.pickSet = migrate(f.picks);
+      history.replaceState(null, "", location.pathname);
+    }
     $("#checked").textContent = "UKGE 2027 · checked " + ago(data.updated);
-    banner(); render(); renderLog();
+    banner(); render(); renderLog(); renderParty();
     // Remember this visit so next time "NEW" means new to you.
     setTimeout(() => { if (data.updated) store.set("seenAt", data.updated); }, 4000);
   }
@@ -340,7 +483,7 @@
     const b = ev.target.closest(".star"); if (!b) return;
     const id = b.dataset.id;
     picks.has(id) ? picks.delete(id) : picks.add(id);
-    store.set("picks", [...picks]); render();
+    store.set("picks", [...picks]); render(); renderParty();
   });
   $("#q").addEventListener("input", e => { ui.q = e.target.value; render(); });
   document.querySelectorAll("[data-day]").forEach(c => c.addEventListener("click", () => {
@@ -348,21 +491,23 @@
     document.querySelectorAll("[data-day]").forEach(x => x.setAttribute("aria-pressed", x === c));
     render();
   }));
-  for (const [id, key] of [["#fPicks", "picks"], ["#fNew", "fresh"], ["#fAvail", "avail"]]) {
+  for (const [id, key] of [["#fPicks", "picks"], ["#fParty", "party"], ["#fNew", "fresh"], ["#fAvail", "avail"]]) {
     $(id).addEventListener("click", () => { ui[key] = !ui[key]; $(id).setAttribute("aria-pressed", ui[key]); render(); });
   }
   document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => {
     document.querySelectorAll("nav.tabs button").forEach(x => x.removeAttribute("aria-current"));
     b.setAttribute("aria-current", "page");
-    for (const v of ["sessions", "activity", "alerts"]) $("#view-" + v).hidden = v !== b.dataset.view;
+    for (const v of ["sessions", "party", "activity", "alerts"]) $("#view-" + v).hidden = v !== b.dataset.view;
     window.scrollTo(0, 0);
   }));
   $("#shareBtn").addEventListener("click", async () => {
     if (!data) return;
-    const mine = Object.values(data.events).filter(e => picks.has(e.id) && e.status !== "gone")
+    const mine = allRows().filter(e => picks.has(e.key))
       .sort((a, b) => (DAY_ORDER[dayKey(a)] || 9) - (DAY_ORDER[dayKey(b)] || 9) || (mins(a.start) ?? 9999) - (mins(b.start) ?? 9999));
     if (!mine.length) return toast("Star some sessions first");
-    const text = "My UKGE RPG picks:\n" + mine.map(e => `• ${dayKey(e)} ${e.start || ""}  ${e.title}${e.system ? " (" + e.system + ")" : ""}\n  ${e.url}`).join("\n");
+    const text = `${myName ? myName + "'s" : "My"} UKGE RPG picks:\n` +
+      mine.map(e => `• ${dayKey(e)} ${e.start || ""}  ${e.title}${e.system ? " (" + e.system + ")" : ""}`).join("\n") +
+      `\n\nAdd them to your Initiative app:\n${shareUrl()}`;
     try {
       if (navigator.share) await navigator.share({ title: "My UKGE RPG picks", text });
       else { await navigator.clipboard.writeText(text); toast("Copied to clipboard"); }
@@ -374,6 +519,30 @@
   $("#clearPicks").addEventListener("click", () => {
     if (!picks.size) return toast("No picks to clear");
     picks = new Set(); store.set("picks", []); render(); toast("Picks cleared");
+  });
+
+  // ---- party controls
+  $("#myName").addEventListener("change", e => { myName = e.target.value.trim().slice(0, 14); store.set("myName", myName); renderParty(); });
+  $("#shareLink").addEventListener("click", async () => {
+    myName = $("#myName").value.trim().slice(0, 14); store.set("myName", myName);
+    if (!myName) { $("#myName").focus(); return toast("Add your name first"); }
+    if (!picks.size) return toast("Star some sessions first");
+    const text = `${myName}'s UKGE RPG picks (${picks.size}). Tap to add them to your Initiative app:\n${shareUrl()}`;
+    try {
+      if (navigator.share) await navigator.share({ title: `${myName}'s picks`, text });
+      else { await navigator.clipboard.writeText(text); toast("Link copied: paste it in the chat"); }
+    } catch {}
+  });
+  $("#addLink").addEventListener("click", () => {
+    if (importParty($("#pasteLink").value)) {
+      $("#pasteLink").value = "";
+      for (const f of Object.values(party)) f.pickSet = migrate(f.picks);
+      render(); renderParty();
+    }
+  });
+  $("#friends").addEventListener("click", ev => {
+    const b = ev.target.closest("[data-remove]"); if (!b) return;
+    delete party[b.dataset.remove]; saveParty(); render(); renderParty();
   });
 
   // ---- install prompt (Android/desktop Chrome)
